@@ -1,5 +1,42 @@
 # Backlog: Classification-Template
 
+## S6E12: Greedy und Feature-Screening
+
+- [x] Equal Blend (Multinom/LightGBM/CatBoost) bleibt mit Public AUC
+  0,83702 vor Greedy (0,83657; Differenz -0,00045). Greedy mit AUC statt
+  BAcc auf OOF-Prognosen selektiert; Gewichte 13:5:9. Score und Artefakt-Hash
+  sind im lokalen Submission-Register erfasst.
+- [x] Greedy lag auf drei neuen, aber ueberlappenden Validierungssplits
+  um 0,000048 bis 0,000397 AUC vor Equal Blend. Kein unabhaengiger
+  Nachweis: feste 10%-Stichprobe, frueher verwendete Daten moeglich.
+  Der kleine CV-Gewinn uebertrug sich nicht auf den Public Score.
+- [x] Feature-Screening mit identischen stratifizierten Folds auf 10%:
+  `income_per_level` + `tenure_share` -0,001036 AUC zum Ensemble;
+  mit `promotion_share` -0,001742. Keine Feature-Uebernahme.
+- [ ] P2: Greedy gegen Equal Blend mit breiterem, diverserem Kandidatenpool
+  und unberuehrter Bestaetigungsmenge auf weiteren Projekten pruefen.
+  Auswahlmetrik an Zielmetrik koppeln; keine S6E12-Gewichte als Default.
+
+## S6E12: Ensemble-Ergebnis
+
+- [x] Multinom/LightGBM/CatBoost gleichgewichtet: OOF-AUC 0,83014 und
+  0,83028 bei zwei CV-Seeds (Multinom 0,82820 bzw. 0,82797).
+- [x] Kaggle Public AUC 0,83702 gegen 0,83267 fuer das Einzelmodell
+  (Differenz +0,00435). Score mit gepruefter Modell-/CSV-Zuordnung lokal
+  registriert und zentral gemergt.
+- [ ] P2: Blend auf weiteren Projekten mit identischen Folds und separater
+  Bestaetigung pruefen; zwei Seeds auf denselben Daten sind keine unabhaengigen
+  Datensaetze. Kein globaler Ensemble-Default allein aus S6E12.
+
+## S6E12: Adaptive Lernkurve pruefen (2026-11-01)
+
+- [ ] P2: Fuer `023` ein adaptives Plateau-/Unsicherheitskriterium untersuchen.
+  S6E12 brauchte 1351 s; Ranger-CV-AUC stieg von 0,81195 (1 %) auf
+  0,82136 (20 %). Keine globale Abschaltung ohne zweite Projektbestaetigung
+  und Vergleich gegen die vollstaendige Kurve.
+- [x] S6E12: Public AUC 0,83267 fuer den ersten Workflow festhalten;
+  lineare und baumbasierte Kandidaten auf identischen Splits vergleichen.
+
 Dieses Dokument übersetzt die aktuelle Bewertung des Classification-Templates in einen konkreten Arbeitsplan für Codex.
 
 ## Review-Arbeitsauftrag: Selection-to-Final-Model-Contract (2026-10-19)
