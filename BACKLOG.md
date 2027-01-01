@@ -1,5 +1,35 @@
 # Backlog: Classification-Template
 
+## Ideen: Reale Anwendungen und robustes Stacking
+
+- [ ] P1: Leakage-sicheres Ridge-Stacking mit verschachtelter CV pruefen.
+  Meta-Modell nur auf inneren OOF-Prognosen trainieren; aeussere Labels
+  duerfen weder Basis- noch Meta-Training beeinflussen. Vorverarbeitung
+  innerhalb der Folds fitten und Vorhersage-/Zeilenidentitaet pruefen.
+- [ ] P1: Diverse Modellfamilien und Ridge-Stack gegen Equal Blend testen.
+  Zwei unabhaengige, realitaetsnahe Datensaetze mit identischen aeusseren
+  Splits nutzen; Zielmetrik, Laufzeit und Streuung berichten. Nur bei
+  reproduzierbarem Gewinn und getrennter Bestaetigung uebernehmen.
+- [ ] P2: Datenqualitaetsdiagnostik fuer reale Anwendungen erweitern:
+  fehlende Werte, Drift, verdachtige Features und Verteilungsspruenge
+  berichten; Auffaelligkeiten auf Leakage und Einsatzverfuegbarkeit pruefen.
+- Nicht im Umfang: GPT-2-Generator-Rekonstruktion oder Ausnutzung von
+  Kaggle-spezifischen Sampling-Artefakten. Inspiration: S6E12-Writeup;
+  dessen Ergebnis ist kein Nachweis fuer Nutzen in realen Anwendungen.
+
+## S6E12: Finale Kaggle-Evaluation
+
+- [x] Finale Public/Private AUC lokal in `experiments.db` erfasst:
+  Equal Blend 0,83702 / 0,83648; Greedy 0,83657 / 0,83600;
+  Multinom 0,83267 / 0,83205.
+- [x] Equal Blend gewinnt privat +0,00443 gegen Multinom und +0,00048
+  gegen Greedy. Die kleine lokale Greedy-Verbesserung hat sich auf beiden
+  Leaderboard-Teilmengen nicht bestaetigt. Equal Blend als Vergleichsbaseline
+  beibehalten, keinen globalen Standard aus einem Wettbewerb ableiten.
+- [ ] P2: Modellvielfalt und staerkere Kandidaten auf weiteren Projekten
+  mit identischen Splits und separater Bestaetigung gegen Equal Blend testen.
+  Ranglistenabstand allein belegt keinen Vorteil einer Modellfamilie.
+
 ## S6E12: Greedy und Feature-Screening
 
 - [x] Equal Blend (Multinom/LightGBM/CatBoost) bleibt mit Public AUC
